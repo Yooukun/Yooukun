@@ -17,3 +17,8 @@ ip-cidr, 43.96.0.0/11, 国内服务
 # The DE additions and SG covering prefix are excluded in exclusions.json.
 ip6-cidr, 240b:4006:1104::/46, 国内服务
 ip6-cidr, 240b:4006:110c::/46, 国内服务
+# 2026-11-19: do not expand to VN-registered 202.92.4.0/22; retain old adjacent coverage.
+# https://rdap.apnic.net/ip/202.92.4.1 : INET-VNNIC-VN, VN.
+# https://rdap.apnic.net/ip/103.189.197.1 : an ID allocation inside new /24; omit unchecked expansion.
+ip-cidr, 202.92.0.0/22, 国内服务
+ip-cidr, 202.92.8.0/21, 国内服务

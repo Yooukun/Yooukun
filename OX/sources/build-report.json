@@ -4,7 +4,7 @@
     "OpenAI": 20,
     "Claude": 3,
     "SteamCN": 17,
-    "Steam": 59,
+    "Steam": 74,
     "PayPal": 246,
     "Telegram": 39,
     "Twitter": 32,
@@ -21,11 +21,11 @@
     "Speedtest": 7,
     "Pornhub": 4,
     "KoreanLive": 2,
-    "Apple": 1836,
+    "Apple": 1835,
     "Microsoft": 703,
     "Google": 699,
     "GlobalMedia": 1745,
-    "ChinaMax": 123213
+    "ChinaMax": 122944
   },
   "removed_exact_duplicates": [
     {
@@ -7729,6 +7729,14 @@
       "service": "Apple",
       "rule": [
         "user-agent",
+        "AppleTV*"
+      ],
+      "reason": "Broad pattern retained in source, omitted from release pending evidence"
+    },
+    {
+      "service": "Apple",
+      "rule": [
+        "user-agent",
         "com.apple.news*"
       ],
       "reason": "Broad pattern retained in source, omitted from release pending evidence"
@@ -7738,14 +7746,6 @@
       "rule": [
         "user-agent",
         "com.apple.trustd*"
-      ],
-      "reason": "Broad pattern retained in source, omitted from release pending evidence"
-    },
-    {
-      "service": "Apple",
-      "rule": [
-        "user-agent",
-        "AppleTV*"
       ],
       "reason": "Broad pattern retained in source, omitted from release pending evidence"
     },
@@ -8817,6 +8817,14 @@
       "service": "ChinaMax",
       "rule": [
         "host-keyword",
+        "qiyi"
+      ],
+      "reason": "Broad pattern retained in source, omitted from release pending evidence"
+    },
+    {
+      "service": "ChinaMax",
+      "rule": [
+        "host-keyword",
         "hnagroup"
       ],
       "reason": "Broad pattern retained in source, omitted from release pending evidence"
@@ -8840,8 +8848,8 @@
     {
       "service": "ChinaMax",
       "rule": [
-        "host-keyword",
-        "qiyi"
+        "user-agent",
+        "AcFun*"
       ],
       "reason": "Broad pattern retained in source, omitted from release pending evidence"
     },
@@ -9137,14 +9145,6 @@
       "service": "ChinaMax",
       "rule": [
         "user-agent",
-        "%E5%92%AA%E5%92%95%E8%A7%86%E9%A2%91"
-      ],
-      "reason": "Broad pattern retained in source, omitted from release pending evidence"
-    },
-    {
-      "service": "ChinaMax",
-      "rule": [
-        "user-agent",
         "%E7%BD%91%E6%98%93%E4%BA%91%E9%9F%B3%E4%B9%90"
       ],
       "reason": "Broad pattern retained in source, omitted from release pending evidence"
@@ -9169,14 +9169,6 @@
       "service": "ChinaMax",
       "rule": [
         "user-agent",
-        "AcFun*"
-      ],
-      "reason": "Broad pattern retained in source, omitted from release pending evidence"
-    },
-    {
-      "service": "ChinaMax",
-      "rule": [
-        "user-agent",
         "DomesticMedia*"
       ],
       "reason": "Broad pattern retained in source, omitted from release pending evidence"
@@ -9185,7 +9177,7 @@
       "service": "ChinaMax",
       "rule": [
         "user-agent",
-        "MGTV*"
+        "MOO%E9%9F%B3%E4%B9%90*"
       ],
       "reason": "Broad pattern retained in source, omitted from release pending evidence"
     },
@@ -9201,7 +9193,23 @@
       "service": "ChinaMax",
       "rule": [
         "user-agent",
-        "MiguVideo*"
+        "PPStream*"
+      ],
+      "reason": "Broad pattern retained in source, omitted from release pending evidence"
+    },
+    {
+      "service": "ChinaMax",
+      "rule": [
+        "user-agent",
+        "QIYI*"
+      ],
+      "reason": "Broad pattern retained in source, omitted from release pending evidence"
+    },
+    {
+      "service": "ChinaMax",
+      "rule": [
+        "user-agent",
+        "QQ%E9%9F%B3%E4%B9%90"
       ],
       "reason": "Broad pattern retained in source, omitted from release pending evidence"
     },
@@ -9225,7 +9233,15 @@
       "service": "ChinaMax",
       "rule": [
         "user-agent",
-        "Youku*"
+        "QYPlayer*"
+      ],
+      "reason": "Broad pattern retained in source, omitted from release pending evidence"
+    },
+    {
+      "service": "ChinaMax",
+      "rule": [
+        "user-agent",
+        "TencentMidasConnect*"
       ],
       "reason": "Broad pattern retained in source, omitted from release pending evidence"
     },
@@ -9241,7 +9257,7 @@
       "service": "ChinaMax",
       "rule": [
         "user-agent",
-        "youku*"
+        "iQiYi*"
       ],
       "reason": "Broad pattern retained in source, omitted from release pending evidence"
     },
@@ -9249,39 +9265,7 @@
       "service": "ChinaMax",
       "rule": [
         "user-agent",
-        "Himalaya*"
-      ],
-      "reason": "Broad pattern retained in source, omitted from release pending evidence"
-    },
-    {
-      "service": "ChinaMax",
-      "rule": [
-        "user-agent",
-        "baiduyinyue"
-      ],
-      "reason": "Broad pattern retained in source, omitted from release pending evidence"
-    },
-    {
-      "service": "ChinaMax",
-      "rule": [
-        "user-agent",
-        "MOO%E9%9F%B3%E4%B9%90*"
-      ],
-      "reason": "Broad pattern retained in source, omitted from release pending evidence"
-    },
-    {
-      "service": "ChinaMax",
-      "rule": [
-        "user-agent",
-        "QQ%E9%9F%B3%E4%B9%90"
-      ],
-      "reason": "Broad pattern retained in source, omitted from release pending evidence"
-    },
-    {
-      "service": "ChinaMax",
-      "rule": [
-        "user-agent",
-        "TencentMidasConnect*"
+        "iQiyi*"
       ],
       "reason": "Broad pattern retained in source, omitted from release pending evidence"
     },
@@ -9321,7 +9305,7 @@
       "service": "ChinaMax",
       "rule": [
         "user-agent",
-        "PPStream*"
+        "youku*"
       ],
       "reason": "Broad pattern retained in source, omitted from release pending evidence"
     },
@@ -9329,7 +9313,7 @@
       "service": "ChinaMax",
       "rule": [
         "user-agent",
-        "QIYI*"
+        "Himalaya*"
       ],
       "reason": "Broad pattern retained in source, omitted from release pending evidence"
     },
@@ -9337,7 +9321,39 @@
       "service": "ChinaMax",
       "rule": [
         "user-agent",
-        "QYPlayer*"
+        "MGTV*"
+      ],
+      "reason": "Broad pattern retained in source, omitted from release pending evidence"
+    },
+    {
+      "service": "ChinaMax",
+      "rule": [
+        "user-agent",
+        "%E5%92%AA%E5%92%95%E8%A7%86%E9%A2%91"
+      ],
+      "reason": "Broad pattern retained in source, omitted from release pending evidence"
+    },
+    {
+      "service": "ChinaMax",
+      "rule": [
+        "user-agent",
+        "MiguVideo*"
+      ],
+      "reason": "Broad pattern retained in source, omitted from release pending evidence"
+    },
+    {
+      "service": "ChinaMax",
+      "rule": [
+        "user-agent",
+        "baiduyinyue"
+      ],
+      "reason": "Broad pattern retained in source, omitted from release pending evidence"
+    },
+    {
+      "service": "ChinaMax",
+      "rule": [
+        "user-agent",
+        "Youku*"
       ],
       "reason": "Broad pattern retained in source, omitted from release pending evidence"
     },
@@ -9352,18 +9368,10 @@
     {
       "service": "ChinaMax",
       "rule": [
-        "user-agent",
-        "iQiYi*"
+        "ip-cidr",
+        "103.189.197.0/24"
       ],
-      "reason": "Broad pattern retained in source, omitted from release pending evidence"
-    },
-    {
-      "service": "ChinaMax",
-      "rule": [
-        "user-agent",
-        "iQiyi*"
-      ],
-      "reason": "Broad pattern retained in source, omitted from release pending evidence"
+      "reason": "OX reviewed scope exclusion; see sources/exclusions.json"
     },
     {
       "service": "ChinaMax",
@@ -9378,6 +9386,14 @@
       "rule": [
         "ip-cidr",
         "189.24.121.0/24"
+      ],
+      "reason": "OX reviewed scope exclusion; see sources/exclusions.json"
+    },
+    {
+      "service": "ChinaMax",
+      "rule": [
+        "ip-cidr",
+        "202.92.0.0/20"
       ],
       "reason": "OX reviewed scope exclusion; see sources/exclusions.json"
     },

@@ -1,5 +1,5 @@
 # OX / Steam; generated from pinned source and local edits; GPL-2.0
-# Source: blackmatrix7/ios_rule_script @ f9e403a75bbc4bee939c6d8dd766cf78f1b512f3
+# Source: blackmatrix7/ios_rule_script @ 0b6897dc17e0c513d25449c935a9694818e32f0c
 # Original source and license: sources/upstream/; modifications: policy binding, normalization, exact deduplication.
 host, steambroadcast.akamaized.net, Steam商店
 host, steamcdn-a.akamaihd.net, Steam商店
@@ -15,6 +15,7 @@ host-suffix, cdn-ws.content.steamchina.com, Steam商店
 host-suffix, csgo.wmsj.cn, Steam商店
 host-suffix, dl.steam.clngaa.com, Steam商店
 host-suffix, dl.steam.ksyna.com, Steam商店
+host-suffix, dota2.com, Steam商店
 host-suffix, dota2.wmsj.cn, Steam商店
 host-suffix, edge.steam-dns.top.comcast.net, Steam商店
 host-suffix, f3b7q2p3.ssl.hwcdn.net, Steam商店
@@ -40,6 +41,7 @@ host-suffix, steambroadcast.akamaized.net, Steam商店
 host-suffix, steamcdn-a.akamaihd.net, Steam商店
 host-suffix, steamcommunity-a.akamaihd.net, Steam商店
 host-suffix, steamcommunity.com, Steam商店
+host-suffix, steamconnecttest.com, Steam商店
 host-suffix, steamcontent.tnkjmec.com, Steam商店
 host-suffix, steamdeck.com, Steam商店
 host-suffix, steamgames.com, Steam商店
@@ -58,5 +60,18 @@ host-suffix, steamusercontent-a.akamaihd.net, Steam商店
 host-suffix, steamuserimages-a.akamaihd.net, Steam商店
 host-suffix, steamvideo-a.akamaihd.net, Steam商店
 host-suffix, underlords.com, Steam商店
+host-suffix, valve.net, Steam商店
 host-suffix, valvesoftware.com, Steam商店
 host-suffix, wmsjsteam.com, Steam商店
+ip-cidr, 103.10.124.0/23, Steam商店
+ip-cidr, 103.28.54.0/24, Steam商店
+ip-cidr, 146.66.152.0/24, Steam商店
+ip-cidr, 146.66.155.0/24, Steam商店
+ip-cidr, 155.133.224.0/19, Steam商店
+ip-cidr, 162.254.192.0/21, Steam商店
+ip-cidr, 185.25.180.0/22, Steam商店
+ip-cidr, 192.69.96.0/22, Steam商店
+ip-cidr, 205.196.6.0/24, Steam商店
+ip-cidr, 208.64.200.0/22, Steam商店
+ip-cidr, 208.78.164.0/22, Steam商店
+ip-cidr, 45.121.184.0/24, Steam商店

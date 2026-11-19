@@ -6,9 +6,8 @@ from policy_icons import ICONS, merge
 
 source=(ROOT/'profiles/quantumultx.conf').read_text()
 assert profile()==source, 'Generated template differs from published template'
-assert len(ICONS)==41
 policies=sections(source)['[policy]']
-assert len(policies)==len(ICONS)
+assert len(policies)==42
 for line in policies:
     name=line.split('=',1)[1].split(',',1)[0].strip()
     assert line.count('img-url=')==1
@@ -17,4 +16,4 @@ bare=re.sub(r',\s*img-url=[^,\r\n]+','',source)
 assert merge(bare)==source
 assert merge(source)==source
 assert sections(bare)['[filter_remote]']==sections(source)['[filter_remote]']
-print('PASS: 41 icon mappings, exact generation, icon-only merge, idempotency.')
+print('PASS: 42 active policy icons, exact generation, icon-only merge, idempotency.')

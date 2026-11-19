@@ -20,3 +20,9 @@ expected6=list(ipaddress.collapse_addresses(map(ipaddress.ip_network,('240b:4006
 assert actual6==expected6
 assert not {'capcutapi.com','capcutapi.us','capcutstatic.com'} & {v for k,v in map(rule,active((ROOT/'rules/TikTok.list').read_text()))}
 print('PASS: DE IPv4 additions excluded; SG IPv6 prior coverage retained; CapCut not owned by TikTok')
+for cidr in ('103.189.197.0/24','202.92.4.0/22'):
+    assert not any(n.overlaps(ipaddress.ip_network(cidr)) for n in nets)
+for cidr in ('202.92.0.0/22','202.92.8.0/21'):
+    expected=ipaddress.ip_network(cidr)
+    assert sum(n.num_addresses for n in nets if n.subnet_of(expected))==expected.num_addresses
+print('PASS: ID/VN direct expansion omitted, old adjacent VN-block coverage retained')

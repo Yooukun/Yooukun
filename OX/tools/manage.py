@@ -12,7 +12,7 @@ import re
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-REV = 'aa137cf64cda1474352875cc7e01b6f7d087cc0d'
+REV = json.loads((ROOT/'sources/manifest.json').read_text())['revision']
 UPSTREAM = 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/'
 BASE = 'https://raw.githubusercontent.com/Yooukun/Yooukun/yoh_96/OX'
 # Earlier entries own exact duplicates. Service-specific lists precede aggregates.
@@ -31,13 +31,23 @@ SERVICES = [
  ('Apple','Apple','direct'), ('Microsoft','Microsoft','direct'),
  ('Google','Google','默认代理'), ('GlobalMedia','其他海外媒体','默认代理'),
  ('ChinaMax','国内服务','direct')]
-REGIONS = {'香港':'Hong Kong|香港|\\bHK\\b', '新加坡':'Singapore|新加坡|\\bSG\\b',
- '日本':'Japan|日本|\\bJP\\b', '美国':'United States|美国|\\bUS\\b',
- '台湾':'Taiwan|台湾|\\bTW\\b', '德国':'Germany|德国|\\bDE\\b',
- '英国':'United Kingdom|英国|\\bUK\\b', '韩国':'South Korea|韩国|\\bKR\\b',
- '澳大利亚':'Australia|澳大利亚|\\bAU\\b', '法国':'France|法国|\\bFR\\b',
- '瑞士':'Switzerland|瑞士|\\bCH\\b', '荷兰':'Netherlands|荷兰|\\bNL\\b',
- '印度':'India|印度|\\bIN\\b'}
+REGIONS = {
+ '香港':r'Hong\s*Kong|香港|\bHK\b|🇭🇰',
+ '新加坡':r'Singapore|新加坡|\bSG\b|🇸🇬',
+ '日本':r'Japan|日本|\bJP\b|🇯🇵|\bTokyo\b|\bOsaka\b|东京|大阪',
+ '美国':r'United\s*States|美国|\bUS\b|\bUSA\b|🇺🇸|\bFremont\b|\bLas\s*Vegas\b|\bLos\s*Angeles\b|\bNew\s*York\b|\bSan\s*Francisco\b',
+ '台湾':r'Taiwan|台湾|臺灣|\bTW\b|🇹🇼|\bTaipei\b|台北|臺北',
+ '德国':r'Germany|德国|\bDE\b|🇩🇪|\bFrankfurt\b|\bBerlin\b|法兰克福|柏林',
+ '英国':r'United\s*Kingdom|Great\s*Britain|英国|\bUK\b|🇬🇧|\bLondon\b|伦敦',
+ '韩国':r'South\s*Korea|韩国|\bKR\b|🇰🇷|\bSeoul\b|首尔',
+ '澳大利亚':r'Australia|澳大利亚|\bAU\b|🇦🇺|\bSydney\b|悉尼',
+ '法国':r'France|法国|\bFR\b|🇫🇷|\bParis\b|巴黎',
+ '瑞士':r'Switzerland|瑞士|\bCH\b|🇨🇭|\bZurich\b|苏黎世',
+ '荷兰':r'Netherlands|荷兰|\bNL\b|🇳🇱|\bAmsterdam\b|阿姆斯特丹',
+ '印度':r'India|印度|\bIN\b|🇮🇳|\bMumbai\b|\bBangalore\b|\bDelhi\b|孟买|班加罗尔|德里'}
+SERVICE_ORDER = ['OpenAI','Claude','Telegram','X推特','PayPal','Google','Microsoft','Apple',
+ 'YouTube','Netflix','Disney','HBO','哔哩哔哩','TikTok','抖音','网易云音乐','微博','韩国直播',
+ 'Steam商店','Steam下载','Riot游戏','Pornhub','测速','国内服务','其他海外媒体']
 LOCAL = {'Pornhub','KoreanLive'}
 SHARED = set('sentry.io stripe.com auth0.com algolia.net intercom.io intercomcdn.com segment.io identrust.com launchdarkly.com onetrust.com'.split())
 SHARED_HOSTS = set('cdn.usefathom.com static.cloudflareinsights.com browser-intake-datadoghq.com'.split())
@@ -169,29 +179,45 @@ def build(root):
   'duplicates_removed':len(report['removed_exact_duplicates']),
   'broad_rules':len(report['broad_rules']),'suffix_overlaps':len(report['suffix_overlaps'])}))
 
+def initial_selections():
+ selections={'默认代理':'proxy','兜底策略':'默认代理'}
+ selections.update({policy:('direct' if default=='direct' else '默认代理')
+                    for name,policy,default in SERVICES if name!='Lan'})
+ return selections
+
+def region_regex(name):
+ # Only inspect the original node label after the resource prefix, never the provider name.
+ # Conflicting labels stay in All Nodes; avoid falsely assigning them to two countries.
+ others='|'.join('(?:'+pattern+')' for key,pattern in REGIONS.items() if key!=name)
+ return r'(?i)^[^·\r\n]+ · (?=[^\r\n]*(?:'+REGIONS[name]+r'))(?![^\r\n]*(?:'+others+r')).+'
+
+def policy_lines():
+ icons=json.loads((ROOT/'icons/policies.json').read_text())
+ lines=['static = 默认代理, proxy',
+        'url-latency-benchmark = 自动优选, server-tag-regex=.+, check-interval=600, alive-checking=false, tolerance=50',
+        'static = 全部节点, server-tag-regex=.+',
+        'static = 兜底策略, 默认代理, direct, 自动优选, '+', '.join(REGIONS)+', 全部节点']
+ assert set(SERVICE_ORDER)=={policy for name,policy,_ in SERVICES if name!='Lan'}
+ for policy in SERVICE_ORDER:
+  lines.append(f'static = {policy}, 默认代理, direct, 自动优选, '+', '.join(REGIONS)+', 全部节点')
+ for name in REGIONS:
+  lines.append('static = '+name+', server-tag-regex='+region_regex(name))
+ for i,line in enumerate(lines):
+  name=line.split('=',1)[1].split(',',1)[0].strip()
+  icon=icons['故障切换'] if name=='自动优选' else icons['默认代理'] if name=='全部节点' else icons[name]
+  lines[i]=line+', img-url='+icon
+ return lines
+
 def profile():
- lines=['# OX v1 / public template. Replace node subscription and private DNS before use.',
+ lines=['# OX v9 / public template. Install local scripts and add private node resources before use.',
   '[general]', 'network_check_url = http://connect.rom.miui.com/generate_204',
   'server_check_url = http://www.gstatic.com/generate_204', 'icmp_auto_reply = true',
+  'resource_parser_url = OX-node-prefix.js',
   '', '[dns]', '# Personal export preserves current DNS and alias settings.',
   'doh-server = https://dns.alidns.com/dns-query', '', '[policy]']
- for name,regex in REGIONS.items():
-  lines.append(f'static = {name}, resource-tag-regex=^(Kuromis|mono)$, server-tag-regex=(?i)({regex})')
- lines += ['available = 故障切换, resource-tag-regex=^(Kuromis|mono)$',
-  'static = 默认代理, 故障切换, '+', '.join(REGIONS),
-  'static = 兜底策略, 默认代理, direct']
- for name,policy,default in SERVICES:
-  if name=='Lan': continue
-  if name in ('OpenAI','Claude'):
-   lines.append(f'static = {policy}, resource-tag-regex=^(Kuromis|mono)$, server-tag-regex=(?i)(Singapore|Japan|United States|新加坡|日本|美国)')
-   continue
-  elif name=='TikTok':
-   opts=['日本','美国','台湾','默认代理','direct']
-  else:
-   opts=list(dict.fromkeys([default,'direct','默认代理',*REGIONS]))
-  lines.append('static = '+policy+', '+', '.join(opts))
+ lines += policy_lines()
  lines += ['', '[server_remote]',
-  '# Insert private Quantumult X subscription here with tag=Kuromis; never commit credentials.',
+  '# Add QX node resources with unique tag and opt-parser=true; install OX-node-prefix.js first.',
   '', '[filter_remote]',
   f'{BASE}/rules/Priority.list, tag=OX-Priority, update-interval=86400, opt-parser=false, enabled=true']
  for name,policy,_ in SERVICES:
@@ -203,28 +229,19 @@ def profile():
   '', '[server_local]', '', '[filter_local]',
   '# Add tested personal exceptions here. No broad geoip CN override.',
   'final, 兜底策略', '', '[rewrite_local]', '# Optional local scripts: see modules/README.md.',
-  '', '[task_local]', '', '[http_backend]', '', '[mitm]',
+  '', '[task_local]',
+  '# Optional: long-press a policy, run once BEFORE manual selection; never scheduled.',
+  'event-interaction OX-init-v9.js, tag=OX-v9首次初始化, enabled=true',
+  '', '[http_backend]', '', '[mitm]',
   '# Generate and trust a NEW certificate on device only when enabling an HTTPS rewrite.',
   'skip_validating_cert = false', '']
- icons=json.loads((ROOT/'icons/policies.json').read_text())
- for i,line in enumerate(lines):
-  if line.startswith(('static = ', 'available = ')):
-   name=line.split('=',1)[1].split(',',1)[0].strip()
-   lines[i]=line+', img-url='+icons[name]
  return '\n'.join(lines)
 
 def export(current, out, remote_ready=False):
- text = profile()
- src = sections(current.read_text())
- assert len(src['[server_remote]'])>=1
- subscriptions=[]
- for index,line in enumerate(src['[server_remote]']):
-  line=re.sub(r',\s*img-url=[^,]+','',line)
-  if index==0: line=re.sub(r'tag=[^,]+','tag=Kuromis',line)
-  subscriptions.append(line)
- subscription='\n'.join(subscriptions)
- text = text.replace('# Insert private Quantumult X subscription here with tag=Kuromis; never commit credentials.',subscription)
- text = text.replace('doh-server = https://dns.alidns.com/dns-query','\n'.join(src['[dns]']))
+ from upgrade_v9 import transform
+ text = transform(current.read_bytes().decode('utf-8'))
+ if not remote_ready:
+  text='# Install bundled local scripts before use; verify public rule access.\n'+text
  out.mkdir(parents=True, exist_ok=True)
  remote = out/('OX-个人版-远程规则.conf' if remote_ready else 'OX-个人版-远程规则-待公开托管.conf.template')
  write(remote,text); remote.chmod(0o600)

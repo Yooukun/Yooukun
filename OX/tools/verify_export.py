@@ -9,7 +9,11 @@ if not remote_path.exists(): remote_path=a.out/'OX-个人版-远程规则-待公
 remote=sections(remote_path.read_text())
 local=sections((a.out/'OX-个人版-内置规则.conf').read_text())
 assert source['[dns]']==remote['[dns]']==local['[dns]']
-assert source['[server_remote]'][0].split(',')[0]==remote['[server_remote]'][0].split(',')[0]
+assert [l.split(',')[0] for l in source['[server_remote]']]==[l.split(',')[0] for l in remote['[server_remote]']]
+for before,after in zip(source['[server_remote]'],remote['[server_remote]']):
+ import re
+ assert re.search(r'(?:^|,)\s*tag=([^,]+)',before)[1]==re.search(r'(?:^|,)\s*tag=([^,]+)',after)[1]
+ assert 'opt-parser=true' in after
 assert local['[server_remote]']==remote['[server_remote]']
 assert remote['[policy]']==local['[policy]']
 assert len(remote['[filter_remote]'])==len(SERVICES)+1
@@ -20,6 +24,6 @@ for name,policy,_ in SERVICES:
   parts=[s.strip() for s in l.split(',')]; parts[2]='direct' if name=='Lan' else policy
   want.append(', '.join(parts))
 assert local['[filter_local]']==want+['final, 兜底策略']
-assert all('enabled=false' in l for l in remote['[rewrite_remote]'])
-assert not any(l.startswith(('p12','passphrase')) for l in remote['[mitm]'])
-print(f'PASS: exported DNS and subscription preserved, rules equivalent ({len(want)} including priority exceptions), modules disabled, no copied certificate. Values not logged.')
+for key in ('[rewrite_remote]','[rewrite_local]','[mitm]','[server_local]','[http_backend]'):
+ assert source.get(key,[])==remote.get(key,[])==local.get(key,[]),key
+print(f'PASS: DNS, resource URLs/tags and original private sections preserved; v9 policies and equivalent embedded rules ({len(want)} including priority exceptions). Values not logged.')

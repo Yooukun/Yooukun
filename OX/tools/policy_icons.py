@@ -9,23 +9,27 @@ from pathlib import Path
 from manage import ROOT
 
 ICONS = json.loads((ROOT/'icons/policies.json').read_text())
+ICONS['自动优选'] = ICONS['故障切换']
+ICONS['全部节点'] = ICONS['默认代理']
 
 def merge(text):
     result = []
     inside = False
     seen = set()
+    expected = set()
     for line in text.splitlines(keepends=True):
         if line.strip().startswith('['):
             inside = line.strip() == '[policy]'
-        if inside and re.match(r'^(static|available)\s*=', line):
+        if inside and re.match(r'^(static|available|url-latency-benchmark)\s*=', line):
             name = line.split('=', 1)[1].split(',', 1)[0].strip()
+            expected.add(name)
             if name in ICONS:
                 newline = '\r\n' if line.endswith('\r\n') else '\n' if line.endswith('\n') else ''
                 clean = re.sub(r',\s*img-url=[^,\r\n]+', '', line.rstrip('\r\n'))
                 line = clean + ', img-url=' + ICONS[name] + newline
                 seen.add(name)
         result.append(line)
-    assert seen == set(ICONS), 'Missing or unmapped policy groups'
+    assert seen == expected, 'Missing or unmapped policy groups'
     return ''.join(result)
 
 def check(url):
