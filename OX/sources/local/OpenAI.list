@@ -1,0 +1,3 @@
+# OpenAI official domain reference: https://openai.com/index/sora-is-here/
+# Domain routing only; this does not assert current Sora product availability.
+host-suffix, sora.com, OpenAI

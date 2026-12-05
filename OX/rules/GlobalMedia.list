@@ -1,6 +1,8 @@
 # OX / GlobalMedia; generated from pinned source and local edits; GPL-2.0
 # Source: blackmatrix7/ios_rule_script @ 0b6897dc17e0c513d25449c935a9694818e32f0c
 # Original source and license: sources/upstream/; modifications: policy binding, normalization, exact deduplication.
+host-suffix, notebooklm.google, 其他海外媒体
+host-suffix, notebook.google, 其他海外媒体
 host, ai.google.dev, 其他海外媒体
 host, aistudio.google.com, 其他海外媒体
 host, akmcdnoversea-tw.inter.ptqy.gitv.tv, 其他海外媒体

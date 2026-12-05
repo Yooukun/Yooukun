@@ -2,5 +2,6 @@
 # Source: blackmatrix7/ios_rule_script @ 0b6897dc17e0c513d25449c935a9694818e32f0c
 # Original source and license: sources/upstream/; modifications: policy binding, normalization, exact deduplication.
 host-suffix, claude.com, Claude
+host-suffix, clau.de, Claude
 host-suffix, anthropic.com, Claude
 host-suffix, claude.ai, Claude

@@ -1,0 +1,4 @@
+# Preserve the existing NotebookLM -> other overseas media policy.
+# Verified official homepage redirect: https://notebooklm.google/ -> https://notebook.google/
+host-suffix, notebooklm.google, 其他海外媒体
+host-suffix, notebook.google, 其他海外媒体

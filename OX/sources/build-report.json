@@ -1,8 +1,8 @@
 {
   "counts": {
     "Lan": 142,
-    "OpenAI": 20,
-    "Claude": 3,
+    "OpenAI": 21,
+    "Claude": 4,
     "SteamCN": 17,
     "Steam": 74,
     "PayPal": 246,
@@ -24,7 +24,7 @@
     "Apple": 1835,
     "Microsoft": 703,
     "Google": 699,
-    "GlobalMedia": 1745,
+    "GlobalMedia": 1747,
     "ChinaMax": 122944
   },
   "removed_exact_duplicates": [

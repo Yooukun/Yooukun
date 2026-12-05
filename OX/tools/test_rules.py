@@ -13,6 +13,12 @@ def match(host, user_agent=''):
  return '兜底策略'
 cases={'chatgpt.com':'OpenAI','api.openai.com':'OpenAI','claude.ai':'Claude','claude.com':'Claude',
  'api.anthropic.com':'Claude','www.youtube.com':'YouTube','www.netflix.com':'Netflix',
+ 'clau.de':'Claude','links.clau.de':'Claude',
+ 'sora.com':'OpenAI','www.sora.com':'OpenAI',
+ 'notebooklm.google':'其他海外媒体','notebook.google':'其他海外媒体',
+ 'notebooklm.google.com':'其他海外媒体','assets.notebook.google':'其他海外媒体',
+ 'clau.de.evil.example':'兜底策略','sora.com.evil.example':'兜底策略',
+ 'notebooklm.google.evil.example':'兜底策略','notebook.google.evil.example':'兜底策略',
  'www.tiktok.com':'TikTok','www.douyin.com':'抖音','www.bilibili.com':'哔哩哔哩',
  'store.steampowered.com':'Steam商店','dl.steam.clngaa.com':'Steam下载',
  'disney.my.sentry.io':'Disney','www.paypal.com':'PayPal','www.riotgames.com':'Riot游戏',

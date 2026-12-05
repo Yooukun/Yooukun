@@ -70,7 +70,7 @@
       },
       "alternatives": [],
       "notes": "保留本地补充/排除；无差异不强行更新。",
-      "local_additions": null
+      "local_additions": "sources/local/OpenAI.list"
     },
     {
       "service": "Claude",
@@ -806,7 +806,7 @@
         }
       ],
       "notes": "保留本地补充/排除；无差异不强行更新。 旧综合列表仅供相关条目参考，不整表替换。",
-      "local_additions": null
+      "local_additions": "sources/local/GlobalMedia.list"
     },
     {
       "service": "ChinaMax",

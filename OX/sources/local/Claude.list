@@ -1,2 +1,5 @@
 # Official application domain list: https://support.claude.com/en/articles/13198485-enforce-network-level-access-control-with-tenant-restrictions
 host-suffix, claude.com, Claude
+# Verified Claude short link redirects to the official help center:
+# https://clau.de/getting-started-with-claude-for-chrome
+host-suffix, clau.de, Claude

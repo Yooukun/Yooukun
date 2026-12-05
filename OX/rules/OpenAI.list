@@ -1,6 +1,7 @@
 # OX / OpenAI; generated from pinned source and local edits; GPL-2.0
 # Source: blackmatrix7/ios_rule_script @ 0b6897dc17e0c513d25449c935a9694818e32f0c
 # Original source and license: sources/upstream/; modifications: policy binding, normalization, exact deduplication.
+host-suffix, sora.com, OpenAI
 host, chat.openai.com.cdn.cloudflare.net, OpenAI
 host, openai-api.arkoselabs.com, OpenAI
 host, openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net, OpenAI
